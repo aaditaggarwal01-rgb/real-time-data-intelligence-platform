@@ -15,7 +15,7 @@ PySpark.
 | --- | --- | --- |
 | Bronze | `landing_zone/` | Raw JSON exactly as returned by the APIs, one file per fetch, plus a run manifest |
 | Silver | `sql/create_tables.sql` | Normalised 3NF tables (`places`, `earthquake_events`, `weather_observations`, `ingestion_runs`) |
-| Gold | `sql/star_schema.sql` | Star schema (`dim_time`, `dim_location`, `dim_magnitude_band`, `dim_weather_condition`, `fact_earthquake_events`) — built in Week 5 |
+| Gold | `sql/star_schema.sql`, `src/transform_gold.py` | Star schema (`dim_time`, `dim_location`, `dim_magnitude_band`, `dim_weather_condition`, `fact_earthquake_events`) — built in Week 5 |
 
 ## Repository structure
 
@@ -25,10 +25,18 @@ PySpark.
 ├── requirements.txt
 ├── src/
 │   ├── ingest.py          # Fetches USGS + Open-Meteo into the landing zone
-│   └── load.py            # Loads landing-zone JSON into the 3NF tables
+│   ├── load.py            # Loads landing-zone JSON into the 3NF tables
+│   └── transform_gold.py  # Builds the Gold star schema from Silver (PySpark/Delta)
 ├── sql/
 │   ├── create_tables.sql  # 3NF Silver DDL (portable standard SQL)
 │   └── star_schema.sql    # Week 5 Gold star schema
+├── notebooks/
+│   ├── 01_bronze_ingest.py    # Bronze: USGS + Open-Meteo into the landing volume + raw Delta tables
+│   ├── 02_silver_load.py      # Silver: Bronze parsed into the 3NF Delta tables
+│   └── 03_gold_transform.py   # Gold: star schema from Silver + data-quality checks
+├── dashboard/
+│   ├── queries.sql            # Lakeview dashboard widget queries (Gold layer)
+│   └── dashboard.html         # Self-contained dashboard from a real Gold snapshot
 ├── docs/
 │   ├── ER_Diagram.md          # ER diagram (Mermaid) and 3NF notes
 │   └── Data_Quality_Checks.md # Deduplication strategy and DQ checks
@@ -104,11 +112,50 @@ Notes on the sample files in `landing_zone/`:
   are created through the Catalog UI).
 - The same code runs locally with Python 3.11+ and `requests`.
 
-## Week 5 plan
+## Week 5 deliverables
 
-- Transformation scripts that populate the Gold star schema from the
-  3NF Silver tables.
-- Implement the pipeline in Databricks: Medallion layers with Delta
-  Lake tables and PySpark transforms.
-- Dashboard on the fact table and the 5-minute video demo of the
-  end-to-end pipeline.
+In Week 5 I turned the Week 4 ingestion and 3NF model into a complete
+Medallion pipeline with an analytics-ready Gold layer.
+
+- [x] **Gold transformation — `src/transform_gold.py`.** I wrote a
+  PySpark script that reads the Silver 3NF tables and populates the
+  star schema defined in `sql/star_schema.sql`: `dim_time` (one row
+  per event hour), `dim_location` (from `places`, with the region
+  taken from the USGS place string), the seeded `dim_magnitude_band`
+  and `dim_weather_condition` dimensions, and
+  `fact_earthquake_events` — one row per event, banded by magnitude
+  and joined to its most recent weather observation. The script
+  writes Delta Lake tables to Unity Catalog and finishes with
+  data-quality checks (row-count reconciliation between Silver and
+  Gold, no orphan fact rows, no NULL keys) that print a PASS/FAIL
+  summary and save a JSON report to the landing volume.
+- [x] **Medallion pipeline in Databricks — `notebooks/`.** I
+  implemented the end-to-end pipeline as three Databricks notebooks
+  that run on serverless compute in Databricks Free Edition (Unity
+  Catalog only, no DBFS, no classic clusters):
+  - `notebooks/01_bronze_ingest.py` — fetches the USGS feed and
+    Open-Meteo weather, lands the raw JSON unchanged in the landing
+    volume, and writes raw Bronze Delta tables.
+  - `notebooks/02_silver_load.py` — parses Bronze into the 3NF
+    Silver Delta tables, with the same idempotent upsert rule as
+    `src/load.py` (the record with the newest USGS `updated`
+    timestamp wins).
+  - `notebooks/03_gold_transform.py` — builds the Gold star schema
+    from Silver, runs the data-quality checks, and shows the first
+    analytical queries.
+  The notebooks were run end to end in my Databricks workspace on
+  28 November 2026: 7 live USGS events (including a magnitude 6.7
+  near Yelizovo, Russia), all 7 enriched with Open-Meteo weather,
+  and all three data-quality checks PASS. Run exports are kept in
+  `verification/databricks/`.
+- [x] **Dashboard — `dashboard/`.** I wrote the dashboard widget
+  queries in `dashboard/queries.sql` (events by magnitude band,
+  events by weather condition, events over time, top locations by
+  event count, and a latest-events table, all against the Gold fact
+  table), built the Lakeview dashboard "Earthquake & Weather Alerts
+  — Gold Dashboard" in Databricks and published it, and generated
+  `dashboard/dashboard.html`, a self-contained dashboard rendered
+  from a real Gold data snapshot.
+- [x] **Demo video.** A 5-minute video demonstration of the
+  end-to-end pipeline — ingestion, the three Medallion layers, the
+  data-quality checks and the dashboard — accompanies this project.
