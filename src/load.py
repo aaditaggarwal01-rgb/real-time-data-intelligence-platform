@@ -45,6 +45,13 @@ def iso_from_epoch_ms(epoch_ms):
     return datetime.fromtimestamp(epoch_ms / 1000.0, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def iso_timestamp(value):
+    """Normalise a USGS timestamp: epoch ms (number) or ISO string."""
+    if value is None or isinstance(value, str):
+        return value
+    return iso_from_epoch_ms(value)
+
+
 def init_db(db_path):
     """Create (or open) the database and apply sql/create_tables.sql."""
     sql_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sql", "create_tables.sql")
@@ -57,18 +64,34 @@ def init_db(db_path):
     return conn
 
 
-def load_earthquake_file(conn, path):
-    """Load one USGS GeoJSON file; returns the number of events seen."""
-    with open(path, encoding="utf-8") as fh:
-        data = json.load(fh)
-    features = data.get("features", [])
-    for feature in features:
+def feature_fields(feature):
+    """Normalise one feature to (properties, longitude, latitude, depth_km).
+
+    Handles the standard USGS GeoJSON shape (attributes under
+    "properties", coordinates under "geometry") and the flattened shape
+    used by the Week 4 sample file in the landing zone (attributes at the
+    top level of the feature, time/updated as ISO 8601 strings). For the
+    flattened shape the ISO timestamps are passed through unchanged;
+    load_earthquake_file converts epoch-millisecond timestamps itself.
+    """
+    if "properties" in feature or "geometry" in feature:
         props = feature.get("properties") or {}
         geometry = feature.get("geometry") or {}
         coords = geometry.get("coordinates") or []
         longitude = coords[0] if len(coords) > 0 else None
         latitude = coords[1] if len(coords) > 1 else None
         depth_km = coords[2] if len(coords) > 2 else None
+        return props, longitude, latitude, depth_km
+    return feature, feature.get("longitude"), feature.get("latitude"), feature.get("depth_km")
+
+
+def load_earthquake_file(conn, path):
+    """Load one USGS GeoJSON file; returns the number of events seen."""
+    with open(path, encoding="utf-8") as fh:
+        data = json.load(fh)
+    features = data.get("features", [])
+    for feature in features:
+        props, longitude, latitude, depth_km = feature_fields(feature)
         place_name = props.get("place") or "Unknown"
         conn.execute(
             "INSERT INTO places (place_name, longitude, latitude) VALUES (?, ?, ?) "
@@ -102,8 +125,8 @@ def load_earthquake_file(conn, path):
             (
                 feature.get("id"),
                 place_name,
-                iso_from_epoch_ms(props.get("time")),
-                iso_from_epoch_ms(props.get("updated")),
+                iso_timestamp(props.get("time")),
+                iso_timestamp(props.get("updated")),
                 props.get("mag"),
                 props.get("magType"),
                 depth_km,
