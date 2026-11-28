@@ -1,0 +1,8 @@
+{
+  "run": "20261128T135840Z",
+  "feed": "all_hour",
+  "earthquake_file": "landing_zone/usgs/2026-11-28/earthquakes_all_hour_20261128T135840Z.geojson",
+  "earthquake_count": 5,
+  "weather_files": [],
+  "weather_count": 0
+}
