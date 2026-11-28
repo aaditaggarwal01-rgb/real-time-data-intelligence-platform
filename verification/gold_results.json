@@ -1,0 +1,287 @@
+{
+  "build": {
+    "silver_events": 7,
+    "excluded_null_magnitude": 0,
+    "fact_rows_inserted": 7
+  },
+  "checks": [
+    {
+      "name": "Row-count reconciliation (fact == Silver events with non-NULL magnitude)",
+      "status": "PASS",
+      "detail": "Silver events: 7; excluded (NULL magnitude): 0; expected fact rows: 7; actual fact rows: 7"
+    },
+    {
+      "name": "No orphan fact rows (every fact key resolves in its dimension)",
+      "status": "PASS",
+      "detail": "time_id: 0; place_name: 0; magnitude_band_id: 0; weather_condition_code: 0"
+    },
+    {
+      "name": "No NULL keys in fact_earthquake_events",
+      "status": "PASS",
+      "detail": "event_id: 0; time_id: 0; place_name: 0; magnitude_band_id: 0"
+    }
+  ],
+  "dim_counts": {
+    "dim_time": 2,
+    "dim_location": 7,
+    "dim_magnitude_band": 6,
+    "dim_weather_condition": 21
+  },
+  "queries": {
+    "Events by magnitude band": {
+      "columns": [
+        "magnitude_band",
+        "events"
+      ],
+      "rows": [
+        {
+          "magnitude_band": "Micro (< 2.0)",
+          "events": 5
+        },
+        {
+          "magnitude_band": "Minor (2.0-3.9)",
+          "events": 1
+        },
+        {
+          "magnitude_band": "Strong (6.0-6.9)",
+          "events": 1
+        }
+      ]
+    },
+    "Events by weather condition": {
+      "columns": [
+        "weather_condition",
+        "events"
+      ],
+      "rows": [
+        {
+          "weather_condition": "No weather data",
+          "events": 6
+        },
+        {
+          "weather_condition": "Clear sky",
+          "events": 1
+        }
+      ]
+    },
+    "Events over time (hourly)": {
+      "columns": [
+        "event_date",
+        "event_hour",
+        "events"
+      ],
+      "rows": [
+        {
+          "event_date": "2026-11-05",
+          "event_hour": 12,
+          "events": 2
+        },
+        {
+          "event_date": "2026-11-28",
+          "event_hour": 13,
+          "events": 5
+        }
+      ]
+    },
+    "Top locations by event count": {
+      "columns": [
+        "place_name",
+        "region",
+        "events",
+        "max_magnitude",
+        "avg_magnitude"
+      ],
+      "rows": [
+        {
+          "place_name": "62 km NNW of Yelizovo, Russia",
+          "region": "Russia",
+          "events": 1,
+          "max_magnitude": 6.7,
+          "avg_magnitude": 6.7
+        },
+        {
+          "place_name": "2 km N of The Geysers, CA",
+          "region": "CA",
+          "events": 1,
+          "max_magnitude": 2.13,
+          "avg_magnitude": 2.13
+        },
+        {
+          "place_name": "4 km WSW of Colma, CA",
+          "region": "CA",
+          "events": 1,
+          "max_magnitude": 1.74,
+          "avg_magnitude": 1.74
+        },
+        {
+          "place_name": "22 km N of P\u0101hala, Hawaii",
+          "region": "Hawaii",
+          "events": 1,
+          "max_magnitude": 1.7,
+          "avg_magnitude": 1.7
+        },
+        {
+          "place_name": "26 km NW of Ocotillo, CA",
+          "region": "CA",
+          "events": 1,
+          "max_magnitude": 1.67,
+          "avg_magnitude": 1.67
+        },
+        {
+          "place_name": "6 km N of Lake Henshaw, CA",
+          "region": "CA",
+          "events": 1,
+          "max_magnitude": 1.48,
+          "avg_magnitude": 1.48
+        },
+        {
+          "place_name": "6 km WNW of The Geysers, CA",
+          "region": "CA",
+          "events": 1,
+          "max_magnitude": 0.75,
+          "avg_magnitude": 0.75
+        }
+      ]
+    },
+    "Headline counters": {
+      "columns": [
+        "total_events",
+        "strongest_magnitude",
+        "tsunami_flagged_events",
+        "events_with_weather"
+      ],
+      "rows": [
+        {
+          "total_events": 7,
+          "strongest_magnitude": 6.7,
+          "tsunami_flagged_events": 1,
+          "events_with_weather": 1
+        }
+      ]
+    },
+    "Latest events": {
+      "columns": [
+        "event_id",
+        "event_date",
+        "event_hour",
+        "place_name",
+        "magnitude_band",
+        "magnitude",
+        "depth_km",
+        "weather_condition",
+        "temperature_c",
+        "wind_speed_kmh",
+        "precipitation_probability_pct",
+        "tsunami",
+        "significance"
+      ],
+      "rows": [
+        {
+          "event_id": "us6000ue3p",
+          "event_date": "2026-11-28",
+          "event_hour": 13,
+          "place_name": "62 km NNW of Yelizovo, Russia",
+          "magnitude_band": "Strong (6.0-6.9)",
+          "magnitude": 6.7,
+          "depth_km": 188.422,
+          "weather_condition": null,
+          "temperature_c": null,
+          "wind_speed_kmh": null,
+          "precipitation_probability_pct": null,
+          "tsunami": 1,
+          "significance": 691
+        },
+        {
+          "event_id": "nc75470826",
+          "event_date": "2026-11-28",
+          "event_hour": 13,
+          "place_name": "2 km N of The Geysers, CA",
+          "magnitude_band": "Minor (2.0-3.9)",
+          "magnitude": 2.13,
+          "depth_km": 0.920000016689301,
+          "weather_condition": null,
+          "temperature_c": null,
+          "wind_speed_kmh": null,
+          "precipitation_probability_pct": null,
+          "tsunami": 0,
+          "significance": 70
+        },
+        {
+          "event_id": "nc75470831",
+          "event_date": "2026-11-28",
+          "event_hour": 13,
+          "place_name": "4 km WSW of Colma, CA",
+          "magnitude_band": "Micro (< 2.0)",
+          "magnitude": 1.74,
+          "depth_km": 9.47000026702881,
+          "weather_condition": null,
+          "temperature_c": null,
+          "wind_speed_kmh": null,
+          "precipitation_probability_pct": null,
+          "tsunami": 0,
+          "significance": 47
+        },
+        {
+          "event_id": "ci41581056",
+          "event_date": "2026-11-28",
+          "event_hour": 13,
+          "place_name": "26 km NW of Ocotillo, CA",
+          "magnitude_band": "Micro (< 2.0)",
+          "magnitude": 1.67,
+          "depth_km": 10.54,
+          "weather_condition": null,
+          "temperature_c": null,
+          "wind_speed_kmh": null,
+          "precipitation_probability_pct": null,
+          "tsunami": 0,
+          "significance": 43
+        },
+        {
+          "event_id": "ci41581048",
+          "event_date": "2026-11-28",
+          "event_hour": 13,
+          "place_name": "6 km N of Lake Henshaw, CA",
+          "magnitude_band": "Micro (< 2.0)",
+          "magnitude": 1.48,
+          "depth_km": 8.19,
+          "weather_condition": null,
+          "temperature_c": null,
+          "wind_speed_kmh": null,
+          "precipitation_probability_pct": null,
+          "tsunami": 0,
+          "significance": 34
+        },
+        {
+          "event_id": "hv75068896",
+          "event_date": "2026-11-05",
+          "event_hour": 12,
+          "place_name": "22 km N of P\u0101hala, Hawaii",
+          "magnitude_band": "Micro (< 2.0)",
+          "magnitude": 1.7,
+          "depth_km": 5.76999998092651,
+          "weather_condition": null,
+          "temperature_c": null,
+          "wind_speed_kmh": null,
+          "precipitation_probability_pct": null,
+          "tsunami": 0,
+          "significance": null
+        },
+        {
+          "event_id": "nc75462742",
+          "event_date": "2026-11-05",
+          "event_hour": 12,
+          "place_name": "6 km WNW of The Geysers, CA",
+          "magnitude_band": "Micro (< 2.0)",
+          "magnitude": 0.75,
+          "depth_km": 3.25,
+          "weather_condition": "Clear sky",
+          "temperature_c": 9.3,
+          "wind_speed_kmh": 13.9,
+          "precipitation_probability_pct": 0.0,
+          "tsunami": 0,
+          "significance": null
+        }
+      ]
+    }
+  }
+}
