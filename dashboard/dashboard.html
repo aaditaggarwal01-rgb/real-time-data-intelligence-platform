@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquake &amp; Weather Alerts — Gold Dashboard</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 2rem auto; max-width: 880px; padding: 0 1rem; color: #1f2937; background: #f8fafc; }
+  h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2rem; border-bottom: 2px solid #e5e7eb; padding-bottom: 0.3rem; }
+  .note { color: #475569; font-size: 0.9rem; line-height: 1.45; }
+  .cards { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.25rem; min-width: 150px; }
+  .card .value { font-size: 1.8rem; font-weight: 700; }
+  .card .label { color: #64748b; font-size: 0.85rem; }
+  .panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem 1.25rem; margin-top: 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+  th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #e5e7eb; }
+  th { color: #475569; font-weight: 600; }
+  .pass { color: #15803d; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Real-Time Data Intelligence Platform — Gold Dashboard</h1>
+<p class="note">Track A: Earthquake &amp; Weather Alerts. Built from the Gold star schema
+(<code>fact_earthquake_events</code> and its dimensions), populated from the Silver 3NF tables.
+The Databricks SQL versions of these widgets are in <code>dashboard/queries.sql</code>.</p>
+<p class="note">Data snapshot: built on Saturday 28 November 2026 at 13:59 UTC from the USGS <em>all_hour</em> feed fetched the same day (5 events, 13:57–13:58 UTC), loaded together with the Week 4 live-run sample of 5 November 2026 (2 events). Weather enrichment: Open-Meteo’s daily request quota was exhausted on this machine’s egress address on 28 November (HTTP 429, resetting 29 November), so the only event carrying weather in this snapshot is the Week 4 sample event nc75462742, whose genuine Open-Meteo response is committed in the landing zone.</p>
+<p class="note">Latest loader run recorded in Silver: <code>20261128T135956Z</code>, finished 2026-11-28T13:59:56Z.</p>
+
+<div class="cards">
+  <div class="card"><div class="value">7</div><div class="label">Total events</div></div>
+  <div class="card"><div class="value">6.7</div><div class="label">Strongest magnitude</div></div>
+  <div class="card"><div class="value">1</div><div class="label">Tsunami-flagged events</div></div>
+  <div class="card"><div class="value">1</div><div class="label">Events with weather</div></div>
+</div>
+
+<h2>Events by magnitude band</h2>
+<div class="panel"><svg viewBox="0 0 560 188" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><text x="0" y="21" font-size="13" fill="#1f2937">Micro (&lt; 2.0)</text><rect x="170" y="7" width="342.0" height="20" rx="3" fill="#2563eb"/><text x="520.0" y="21" font-size="13" font-weight="600" fill="#1f2937">5</text><text x="0" y="51" font-size="13" fill="#1f2937">Minor (2.0-3.9)</text><rect x="170" y="37" width="68.4" height="20" rx="3" fill="#2563eb"/><text x="246.4" y="51" font-size="13" font-weight="600" fill="#1f2937">1</text><text x="0" y="81" font-size="13" fill="#1f2937">Light (4.0-4.9)</text><rect x="170" y="67" width="0.0" height="20" rx="3" fill="#2563eb"/><text x="178.0" y="81" font-size="13" font-weight="600" fill="#1f2937">0</text><text x="0" y="111" font-size="13" fill="#1f2937">Moderate (5.0-5.9)</text><rect x="170" y="97" width="0.0" height="20" rx="3" fill="#2563eb"/><text x="178.0" y="111" font-size="13" font-weight="600" fill="#1f2937">0</text><text x="0" y="141" font-size="13" fill="#1f2937">Strong (6.0-6.9)</text><rect x="170" y="127" width="68.4" height="20" rx="3" fill="#2563eb"/><text x="246.4" y="141" font-size="13" font-weight="600" fill="#1f2937">1</text><text x="0" y="171" font-size="13" fill="#1f2937">Major (7.0+)</text><rect x="170" y="157" width="0.0" height="20" rx="3" fill="#2563eb"/><text x="178.0" y="171" font-size="13" font-weight="600" fill="#1f2937">0</text></svg></div>
+
+<h2>Events by weather condition</h2>
+<div class="panel"><svg viewBox="0 0 560 68" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><text x="0" y="21" font-size="13" fill="#1f2937">No weather data</text><rect x="170" y="7" width="342.0" height="20" rx="3" fill="#059669"/><text x="520.0" y="21" font-size="13" font-weight="600" fill="#1f2937">6</text><text x="0" y="51" font-size="13" fill="#1f2937">Clear sky</text><rect x="170" y="37" width="57.0" height="20" rx="3" fill="#059669"/><text x="235.0" y="51" font-size="13" font-weight="600" fill="#1f2937">1</text></svg></div>
+
+<h2>Events over time (hourly, UTC)</h2>
+<div class="panel"><svg viewBox="0 0 560 68" width="100%" role="img" xmlns="http://www.w3.org/2000/svg"><text x="0" y="21" font-size="13" fill="#1f2937">2026-11-05 12:00</text><rect x="170" y="7" width="136.8" height="20" rx="3" fill="#7c3aed"/><text x="314.8" y="21" font-size="13" font-weight="600" fill="#1f2937">2</text><text x="0" y="51" font-size="13" fill="#1f2937">2026-11-28 13:00</text><rect x="170" y="37" width="342.0" height="20" rx="3" fill="#7c3aed"/><text x="520.0" y="51" font-size="13" font-weight="600" fill="#1f2937">5</text></svg></div>
+
+<h2>Top locations by event count</h2>
+<div class="panel"><table><thead><tr><th>Place</th><th>Region</th><th>Events</th><th>Max magnitude</th><th>Avg magnitude</th></tr></thead><tbody><tr><td>62 km NNW of Yelizovo, Russia</td><td>Russia</td><td>1</td><td>6.7</td><td>6.7</td></tr><tr><td>2 km N of The Geysers, CA</td><td>CA</td><td>1</td><td>2.13</td><td>2.13</td></tr><tr><td>4 km WSW of Colma, CA</td><td>CA</td><td>1</td><td>1.74</td><td>1.74</td></tr><tr><td>22 km N of Pāhala, Hawaii</td><td>Hawaii</td><td>1</td><td>1.7</td><td>1.7</td></tr><tr><td>26 km NW of Ocotillo, CA</td><td>CA</td><td>1</td><td>1.67</td><td>1.67</td></tr><tr><td>6 km N of Lake Henshaw, CA</td><td>CA</td><td>1</td><td>1.48</td><td>1.48</td></tr><tr><td>6 km WNW of The Geysers, CA</td><td>CA</td><td>1</td><td>0.75</td><td>0.75</td></tr></tbody></table></div>
+
+<h2>Latest events</h2>
+<div class="panel"><table><thead><tr><th>Event ID</th><th>Date</th><th>Hour (UTC)</th><th>Place</th><th>Band</th><th>Magnitude</th><th>Depth (km)</th><th>Weather</th><th>Temp (°C)</th><th>Wind (km/h)</th><th>Precip. prob. (%)</th><th>Tsunami</th><th>Significance</th></tr></thead><tbody><tr><td>us6000ue3p</td><td>2026-11-28</td><td>13</td><td>62 km NNW of Yelizovo, Russia</td><td>Strong (6.0-6.9)</td><td>6.7</td><td>188.42</td><td></td><td></td><td></td><td></td><td>1</td><td>691</td></tr><tr><td>nc75470826</td><td>2026-11-28</td><td>13</td><td>2 km N of The Geysers, CA</td><td>Minor (2.0-3.9)</td><td>2.13</td><td>0.92</td><td></td><td></td><td></td><td></td><td>0</td><td>70</td></tr><tr><td>nc75470831</td><td>2026-11-28</td><td>13</td><td>4 km WSW of Colma, CA</td><td>Micro (&lt; 2.0)</td><td>1.74</td><td>9.47</td><td></td><td></td><td></td><td></td><td>0</td><td>47</td></tr><tr><td>ci41581056</td><td>2026-11-28</td><td>13</td><td>26 km NW of Ocotillo, CA</td><td>Micro (&lt; 2.0)</td><td>1.67</td><td>10.54</td><td></td><td></td><td></td><td></td><td>0</td><td>43</td></tr><tr><td>ci41581048</td><td>2026-11-28</td><td>13</td><td>6 km N of Lake Henshaw, CA</td><td>Micro (&lt; 2.0)</td><td>1.48</td><td>8.19</td><td></td><td></td><td></td><td></td><td>0</td><td>34</td></tr><tr><td>hv75068896</td><td>2026-11-05</td><td>12</td><td>22 km N of Pāhala, Hawaii</td><td>Micro (&lt; 2.0)</td><td>1.7</td><td>5.77</td><td></td><td></td><td></td><td></td><td>0</td><td></td></tr><tr><td>nc75462742</td><td>2026-11-05</td><td>12</td><td>6 km WNW of The Geysers, CA</td><td>Micro (&lt; 2.0)</td><td>0.75</td><td>3.25</td><td>Clear sky</td><td>9.3</td><td>13.9</td><td>0.0</td><td>0</td><td></td></tr></tbody></table></div>
+
+<h2>Data quality</h2>
+<div class="panel">
+<p><span class="pass">PASS</span> — Row-count reconciliation: fact rows equal Silver events with a non-NULL magnitude (7 of 7; 0 excluded).</p>
+<p><span class="pass">PASS</span> — No orphan fact rows: every fact key resolves in its dimension (time, location, magnitude band, weather condition).</p>
+<p><span class="pass">PASS</span> — No NULL keys in the fact table.</p>
+<p class="note">Full verification log: <code>verification/week5_local_run.md</code>.</p>
+</div>
+
+</body>
+</html>
