@@ -1,0 +1,221 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "generated": 1795874187000,
+    "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson",
+    "title": "USGS All Earthquakes, Past Hour",
+    "status": 200,
+    "api": "2.8.2",
+    "count": 5
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.67,
+        "place": "26 km NW of Ocotillo, CA",
+        "time": 1795873890560,
+        "updated": 1795874108348,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581056",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41581056.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 43,
+        "net": "ci",
+        "code": "41581056",
+        "ids": ",ci41581056,",
+        "sources": ",ci,",
+        "types": ",nearby-cities,origin,phase-data,scitech-link,",
+        "nst": 59,
+        "dmin": 0.1058,
+        "rms": 0.21,
+        "gap": 53,
+        "magType": "ml",
+        "type": "earthquake",
+        "title": "M 1.7 - 26 km NW of Ocotillo, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.2225,
+          32.87333,
+          10.54
+        ]
+      },
+      "id": "ci41581056"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.74,
+        "place": "4 km WSW of Colma, CA",
+        "time": 1795872609850,
+        "updated": 1795872706302,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75470831",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75470831.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 47,
+        "net": "nc",
+        "code": "75470831",
+        "ids": ",nc75470831,",
+        "sources": ",nc,",
+        "types": ",nearby-cities,origin,phase-data,",
+        "nst": 10,
+        "dmin": 0.02995,
+        "rms": 0.01,
+        "gap": 174,
+        "magType": "md",
+        "type": "earthquake",
+        "title": "M 1.7 - 4 km WSW of Colma, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.497497558594,
+          37.6611671447754,
+          9.47000026702881
+        ]
+      },
+      "id": "nc75470831"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 1.48,
+        "place": "6 km N of Lake Henshaw, CA",
+        "time": 1795872538880,
+        "updated": 1795873160520,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/ci41581048",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/ci41581048.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 34,
+        "net": "ci",
+        "code": "41581048",
+        "ids": ",ci41581048,",
+        "sources": ",ci,",
+        "types": ",focal-mechanism,nearby-cities,origin,phase-data,scitech-link,",
+        "nst": 81,
+        "dmin": 0.06161,
+        "rms": 0.2,
+        "gap": 15,
+        "magType": "ml",
+        "type": "earthquake",
+        "title": "M 1.5 - 6 km N of Lake Henshaw, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -116.77533,
+          33.29617,
+          8.19
+        ]
+      },
+      "id": "ci41581048"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 2.13,
+        "place": "2 km N of The Geysers, CA",
+        "time": 1795872437020,
+        "updated": 1795873044841,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/nc75470826",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/nc75470826.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "automatic",
+        "tsunami": 0,
+        "sig": 70,
+        "net": "nc",
+        "code": "75470826",
+        "ids": ",nc75470826,",
+        "sources": ",nc,",
+        "types": ",focal-mechanism,nearby-cities,origin,phase-data,scitech-link,",
+        "nst": 39,
+        "dmin": 0.007288,
+        "rms": 0.04,
+        "gap": 57,
+        "magType": "md",
+        "type": "earthquake",
+        "title": "M 2.1 - 2 km N of The Geysers, CA"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.76016998291,
+          38.7933349609375,
+          0.920000016689301
+        ]
+      },
+      "id": "nc75470826"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 6.7,
+        "place": "62 km NNW of Yelizovo, Russia",
+        "time": 1795871706781,
+        "updated": 1795873079040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ue3p",
+        "detail": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/detail/us6000ue3p.geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": 4.492,
+        "alert": "green",
+        "status": "reviewed",
+        "tsunami": 1,
+        "sig": 691,
+        "net": "us",
+        "code": "6000ue3p",
+        "ids": ",us6000ue3p,attp7rh7,aka2026xojvzn,",
+        "sources": ",us,at,ak,",
+        "types": ",ground-failure,impact-link,losspager,moment-tensor,origin,phase-data,shakemap,",
+        "nst": 66,
+        "dmin": 0.653,
+        "rms": 1.44,
+        "gap": 80,
+        "magType": "mww",
+        "type": "earthquake",
+        "title": "M 6.7 - 62 km NNW of Yelizovo, Russia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          158.0792,
+          53.7187,
+          188.422
+        ]
+      },
+      "id": "us6000ue3p"
+    }
+  ],
+  "bbox": [
+    -122.76016998291,
+    32.87333,
+    0.9200000166893,
+    158.0792,
+    53.7187,
+    188.422
+  ]
+}
